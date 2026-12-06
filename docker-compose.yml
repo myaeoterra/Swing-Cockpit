@@ -1,0 +1,35 @@
+name: backtest
+
+services:
+  cockpit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: backtest-cockpit:${IMAGE_TAG:-3.3.4.1}
+    container_name: backtest-cockpit
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8050}:8050"
+    volumes:
+      - ./data:/data
+      - ./cache:/data/cache
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # One-off verification and maintenance service; not started by `docker compose up`.
+  tools:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: backtest-cockpit:${IMAGE_TAG:-3.3.4.1}
+    profiles: ["tools"]
+    env_file: .env
+    volumes:
+      - ./data:/data
+      - ./cache:/data/cache
+    entrypoint: []
+    command: ["python", "-c", "print('Use docker compose run --rm tools ...')"]

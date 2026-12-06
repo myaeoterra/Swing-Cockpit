@@ -1,0 +1,2 @@
+# Test dependency used by the Docker tools service and local verification.
+pytest>=9.1,<10

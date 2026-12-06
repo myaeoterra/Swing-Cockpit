@@ -1,0 +1,30 @@
+# Large persistent/runtime data must never enter the image.
+cache/
+data/
+research/
+testdata/
+backups/
+
+# Secrets and generated state.
+.env
+cockpit.db
+cockpit_*.json
+api_usage.json
+signals_log.csv
+alerts_log.csv
+positions.csv
+reports/
+*.log
+*.zip
+*.sql
+*.dump
+*.backup
+*.bak
+
+# Development noise.
+.git/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+cache/*
+!cache/.gitkeep
+data/*
+!data/universe.csv
+!data/backups/
+!data/backups/.gitkeep
+!data/reports/
+!data/reports/.gitkeep
+*.zip
+*.sha256
